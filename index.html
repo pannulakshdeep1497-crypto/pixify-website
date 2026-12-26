@@ -27,9 +27,13 @@
 <header>
   <a class="logo" href="#top"><img src="images/logo.png" width="446" height="124" alt="Pixify Photo Booth"></a>
   <nav aria-label="Main">
-    <a href="#included">What you get</a><a href="#design">Design a print</a><a href="#events">Events</a><a href="#faq">Questions</a>
+    <a href="#included">What you get</a><a href="#reviews">Reviews</a><a href="#events">Events</a><a href="#faq">Questions</a>
   </nav>
-  <a class="btn small" href="#quote">Get a quote</a>
+  <a class="btn small ask" href="#quote">Get a quote</a>
+  <details class="contact"><summary class="btn dark small">Contact us</summary><div>
+    <a href="https://www.instagram.com/pixifyphotobooth/" target="_blank" rel="noopener"><strong>Instagram</strong>Send us a message</a>
+    <a href="https://www.google.com/maps/place/Pixify+Photobooth/@42.9394687,-81.2538786,17z/data=!4m6!3m5!1s0x882ef36552f82a1d:0xddcaaf8de83247d8!8m2!3d42.9394687!4d-81.2513037!16s%2Fg%2F11v_7jk6tq" target="_blank" rel="noopener"><strong>Google Maps</strong>Find us and read reviews</a>
+  </div></details>
 </header>
 
 <main id="main">
@@ -73,21 +77,22 @@
     <figure class="big"><button class="zoom" type="button"><img src="images/prints.jpg" width="1080" height="1440" loading="lazy" alt="Table covered in printed photos from an end of year gala"></button><figcaption><h3>Prints on the spot</h3><p>High-resolution prints, ready while your guests are still laughing. A take-home souvenir for every one of them.</p></figcaption></figure>
     <figure><button class="zoom" type="button"><img src="images/setup.jpg" width="1080" height="1180" loading="lazy" alt="White curtain backdrop, prop table and photo booth ready for guests"></button><figcaption><h3>Backdrop and props</h3><p>A clean curtain or sparkling sequins behind you, and a table of hats, boas and glasses beside you.</p></figcaption></figure>
     <figure><button class="zoom" type="button"><img src="images/booth-reactions.jpg" width="640" height="780" loading="lazy" alt="Guests reacting to their photo on the glowing booth screen"></button><figcaption><h3>Instant digital sharing</h3><p>Guests can send their photos to themselves from the booth, so the group chat gets them tonight.</p></figcaption></figure>
-    <div class="note"><h3>Templates made for your event</h3><p>Names, dates, logos, colours. Your print is designed around your event.</p><a class="link" href="#design">Design one now</a></div>
+    <div class="note"><h3>Templates made for your event</h3><p>Names, dates, logos, colours. Your print is designed around your event.</p><a class="link" href="#quote">Tell us your theme</a></div>
   </div>
 </section>
 
-<section class="design" id="design">
-  <div class="panel">
-    <h2>Design your print</h2>
-    <p>Pick your event and make it yours. Send the idea with your quote and we'll finish the artwork with you.</p>
-    <fieldset id="kinds"><legend>Event</legend></fieldset>
-    <label for="ptext">Text on the print</label><input id="ptext" maxlength="28" autocomplete="off">
-    <fieldset id="colours"><legend>Colour</legend></fieldset>
-    <fieldset id="icons"><legend>Pixel art</legend></fieldset>
-    <button class="btn" type="button" id="use">Add this to my quote</button>
+<section class="reviews" id="reviews">
+  <div class="head"><h2>What guests say about us on Google</h2><p class="row"><a class="btn" href="https://www.google.com/maps/place/Pixify+Photobooth/@42.9394687,-81.2538786,17z/data=!4m6!3m5!1s0x882ef36552f82a1d:0xddcaaf8de83247d8!8m2!3d42.9394687!4d-81.2513037!16s%2Fg%2F11v_7jk6tq" target="_blank" rel="noopener">Read all 37 reviews</a><button class="link" type="button" id="pause" aria-pressed="false">Pause</button></p></div>
+  <div class="belt" id="belt" tabindex="0" role="region" aria-label="Google reviews">
+    <!-- To add a review, copy one <li>...</li> block and change the words. -->
+    <ul>
+      <li><span class="stars" aria-hidden="true"></span><p>“Reasonably priced, great communication and friendly service.”</p><footer><strong>Linsay Klassen</strong>Grade 8 graduation</footer></li>
+      <li><span class="stars" aria-hidden="true"></span><p>Called the booth an absolute highlight of a gala for more than 200 people, with group photos printed to take home.</p><footer><strong>Char H</strong>Dance Force gala, Western University</footer></li>
+      <li><span class="stars" aria-hidden="true"></span><p>Praised a professional, patient team, a smooth setup and excellent photo quality, and plans to book again.</p><footer><strong>London Teeyan</strong>London Teeyan Da Mela</footer></li>
+      <li class="topics"><p>What guests mention most</p><footer>Props, backdrops, photo quality and a kind team</footer></li>
+    </ul>
   </div>
-  <div class="preview"><div class="card" id="card"><img id="pimg" src="images/gala-group.jpg" alt="Sample photo in your print design"><div class="side"><i id="picon" aria-hidden="true"></i><span id="pout"></span></div></div></div>
+  <p class="tiny">Reviews without quotation marks are our short summaries. The full versions are on Google.</p>
 </section>
 
 <section class="events" id="events">
@@ -97,7 +102,6 @@
     <article><button class="zoom" type="button"><img src="images/teeyan.jpg" width="1080" height="1190" loading="lazy" alt="Guest in an orange suit smiling at a Teeyan celebration"></button><h3>London Teeyan Da Mela</h3><p>A yearly celebration of Punjabi culture with over 300 guests. The organisers said they'd book us again.</p></article>
     <article><button class="zoom" type="button"><img src="images/holiday-party.jpg" width="1080" height="900" loading="lazy" alt="Coworkers in Santa hats and tinsel squeezing into a group photo"></button><h3>Holiday parties</h3><p>Santa hats, tinsel and the whole team squeezed into one frame. Exactly how it should be.</p></article>
   </div>
-  <blockquote><p>“Reasonably priced, great communication and friendly service.”</p><footer>Linsay Klassen, who booked us for a grade 8 graduation. <a href="https://www.google.com/maps/place/Pixify+Photobooth/@42.9394687,-81.2538786,17z/data=!4m6!3m5!1s0x882ef36552f82a1d:0xddcaaf8de83247d8!8m2!3d42.9394687!4d-81.2513037!16s%2Fg%2F11v_7jk6tq" target="_blank" rel="noopener">Read all 37 Google reviews</a></footer></blockquote>
 </section>
 
 <section class="quote" id="quote">
@@ -106,19 +110,20 @@
     <p>It's free, and there's no commitment. We'll reply with a price for exactly what you need.</p>
     <div class="grid">
       <label for="qtype">Event<select id="qtype" name="Event"></select></label>
-      <label for="qdate">Date<input id="qdate" name="Date" type="date" required></label>
+      <label for="qdate">Date (required)<input id="qdate" name="Date" type="date" required></label>
       <label for="qguests">Guests, roughly<select id="qguests" name="Guests"><option>Under 50</option><option>50 to 100</option><option>100 to 200</option><option>Over 200</option></select></label>
       <label for="qhours">Booth time<select id="qhours" name="Booth time"><option>Not sure yet</option><option>2 hours</option><option>3 hours</option><option>4 hours</option><option>5 hours or more</option></select></label>
       <label class="wide" for="qvenue">Venue or city<input id="qvenue" name="Venue" autocomplete="off"></label>
-      <label for="qname">Your name<input id="qname" name="Name" autocomplete="name" required></label>
-      <label for="qcontact">Email or phone<input id="qcontact" name="Contact" autocomplete="email" required></label>
+      <label class="wide" for="qname">Your name (required)<input id="qname" name="Name" autocomplete="name" required></label>
+      <label for="qemail">Your email (required)<input id="qemail" name="Email" type="email" autocomplete="email" required></label>
+      <label for="qphone">Phone (optional)<input id="qphone" name="Phone" type="tel" autocomplete="tel"></label>
       <label class="wide" for="qnotes">Anything else? <textarea id="qnotes" name="Notes" rows="3"></textarea></label>
     </div>
     <p id="err" role="alert"></p>
-    <p class="row"><button class="btn" type="submit">Send my request</button><button class="link" type="button" id="copy">Copy the details instead</button></p>
-    <p class="tiny" id="how">This opens an email to us with everything filled in. Just press send.</p>
+    <p class="row"><button class="btn" type="submit" id="send">Send my request</button><button class="link" type="button" id="copy">Copy the details instead</button></p>
+    <p class="tiny" id="how" role="status">This opens your email app with everything filled in. Just press send.</p>
   </form>
-  <aside class="ticket" aria-label="Your event summary"><i id="ticon" aria-hidden="true"></i><h3 id="ttitle"></h3><dl id="tlist"></dl><p id="tdesign"></p></aside>
+  <aside class="ticket" aria-label="Your event summary"><i id="ticon" aria-hidden="true"></i><h3 id="ttitle"></h3><dl id="tlist"></dl></aside>
 </section>
 
 <section class="faq" id="faq">
@@ -126,7 +131,7 @@
   <div>
     <details open><summary>How much does it cost?</summary><p>It depends on your date, venue and how long you'd like the booth. Send us the details and we'll give you one clear price.</p></details>
     <details><summary>Do guests get prints and digital copies?</summary><p>Yes. Photos print at the booth, and guests can also send them to themselves.</p></details>
-    <details><summary>Can the print match our theme or logo?</summary><p>Yes. We design a custom template for your event. Try the designer above to show us what you have in mind.</p></details>
+    <details><summary>Can the print match our theme or logo?</summary><p>Yes. We design a custom template for your event. Tell us your theme in the quote form.</p></details>
     <details><summary>Do you bring props and a backdrop?</summary><p>Yes to both. Tell us your colours or theme and we'll suggest what fits.</p></details>
     <details><summary>Where do you travel?</summary><p>We're based in London, Ontario. If your event is out of town, tell us the venue and we'll let you know.</p></details>
     <details><summary>What do you need at the venue?</summary><p>Mostly a bit of floor space and a power outlet nearby. We'll check the details for your venue before the day.</p></details>

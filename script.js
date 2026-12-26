@@ -1,7 +1,6 @@
 {
 /* ---------- Settings you may want to change ---------- */
 const EMAIL = 'pixifyphotobooth@gmail.com';
-const FORM_ENDPOINT = ''; // Optional: paste a Formspree (or similar) URL here to receive requests without opening the visitor's email app.
 
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -133,53 +132,47 @@ choices($('props'), Object.keys(PROPS), v => prop = v, prop);
 choices($('looks'), Object.keys(LED), v => { look = v; $('booth').style.setProperty('--led', LED[v]); }, look);
 Promise.all([...PHOTOS.map(p => p.decode().catch(() => {})), document.fonts?.load('600 62px "Pixelify Sans"').catch(() => {})]).then(() => { if (!shots.length) { shots = PHOTOS.slice(0, 3).map(snap); drawStrip(); } });
 
-/* ---------- Print designer ---------- */
-const KINDS = {
-  Wedding: ['Amrit & Jordan', '#f2a2ae', 'Ring', 'gala-group'],
-  Birthday: ['Happy 30th, Sam!', '#c81f3a', 'Cake', 'gala-group'],
-  'Company party': ['Holiday Party', '#1d6b43', 'Snow', 'holiday-party'],
-  'School or gala': ['End of Year Gala', '#17110f', 'Star', 'booth-reactions'],
-  'Cultural event': ['Teeyan Da Mela', '#e2701b', 'Flower', 'teeyan'],
-  'Baby shower': ['Hello, Little One', '#8fc3e8', 'Heart', 'gala-group'],
-  'Something else': ['Best Night Ever', '#4b3fbf', 'Heart', 'gala-group'],
-};
-const COLS = [...new Set(Object.values(KINDS).map(k => k[1]))], LIGHT = ['#f2a2ae', '#8fc3e8', '#e2701b'];
-const NAMES = { '#f2a2ae': 'Rose', '#c81f3a': 'Red', '#1d6b43': 'Green', '#17110f': 'Black', '#e2701b': 'Orange', '#8fc3e8': 'Sky blue', '#4b3fbf': 'Violet' };
-let kind = 'Wedding', col = '#f2a2ae', icon = 'Ring', design = '';
-const paintCard = () => {
-  $('card').style.setProperty('--c', col); $('card').style.setProperty('--on', LIGHT.includes(col) ? '#17110f' : '#fff');
-  $('pout').textContent = $('ptext').value || ' '; setMask($('picon'), ART[icon]);
-};
-const setCol = choices($('colours'), COLS, v => { col = v; paintCard(); }, col, (b, v) => { b.style.setProperty('--c', v); b.setAttribute('aria-label', NAMES[v]); b.title = NAMES[v]; });
-const setIcon = choices($('icons'), Object.keys(ART), v => { icon = v; paintCard(); }, icon, (b, v) => { const i = document.createElement('i'); setMask(i, ART[v]); b.append(i); b.setAttribute('aria-label', v); b.title = v; });
-choices($('kinds'), Object.keys(KINDS), v => { kind = v; const [t, c, i, p] = KINDS[v]; $('ptext').value = t; $('pimg').src = `images/${p}.jpg`; setCol(c); setIcon(i); }, kind);
-$('ptext').value = KINDS[kind][0]; $('ptext').oninput = paintCard; paintCard();
-$('use').onclick = () => { design = `"${$('ptext').value.trim() || 'No text'}" in ${NAMES[col].toLowerCase()} with a pixel ${icon.toLowerCase()}`; $('qtype').value = kind; ticket(); $('quote').scrollIntoView(); };
+/* ---------- Reviews and contact menu ---------- */
+const belt = $('belt'), copyOf = belt.querySelector('ul').cloneNode(true); copyOf.setAttribute('aria-hidden', 'true'); belt.append(copyOf);
+if (innerWidth > 1500) { belt.append(copyOf.cloneNode(true)); }
+$('pause').onclick = () => { const on = belt.classList.toggle('still'); $('pause').textContent = on ? 'Play' : 'Pause'; $('pause').setAttribute('aria-pressed', on); };
+const menu = document.querySelector('.contact');
+document.addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('a')) menu.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 
 /* ---------- Quote form ---------- */
+const KINDS = { Wedding: 'Ring', Birthday: 'Cake', 'Company party': 'Snow', 'School or gala': 'Star', 'Cultural event': 'Flower', 'Baby shower': 'Heart', 'Something else': 'Heart' };
 const form = $('form');
 Object.keys(KINDS).forEach(k => $('qtype').add(new Option(k)));
 const now = new Date(); $('qdate').min = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
 $('year').textContent = now.getFullYear();
 const niceDate = v => v ? new Date(v + 'T12:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' }) : '';
-const details = () => { const d = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()])); d.Date = niceDate(d.Date); if (design) d['Print design'] = design; return d; };
-function ticket() {
+const details = () => { const d = Object.fromEntries([...new FormData(form)].filter(([k]) => k[0] !== '_').map(([k, v]) => [k, v.trim()])); d.Date = niceDate(d.Date); return d; };
+const ticket = () => {
   const d = details(); $('ttitle').textContent = d.Name ? `${d.Name}'s ${d.Event === 'Something else' ? 'event' : d.Event.toLowerCase()}` : d.Event;
-  setMask($('ticon'), ART[KINDS[d.Event][2]]);
+  setMask($('ticon'), ART[KINDS[d.Event]]);
   $('tlist').replaceChildren(...['Date', 'Guests', 'Booth time', 'Venue'].map(k => { const r = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = d[k] || 'To decide'; r.append(a, b); return r; }));
-  $('tdesign').textContent = design ? `Print: ${design}` : '';
-}
-form.oninput = e => { e.target.removeAttribute('aria-invalid'); ticket(); }; ticket();
+};
+form.oninput = e => { e.target.removeAttribute('aria-invalid'); $('err').textContent = ''; ticket(); }; ticket();
+const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const isPhone = v => /^[\d\s()+.x-]+$/i.test(v) && v.replace(/\D/g, '').length >= 10;
 const text = () => 'Hi Pixify,\n\nI would like a quote for my event.\n\n' + Object.entries(details()).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n') + '\n';
-if (FORM_ENDPOINT) $('how').textContent = 'Your request goes straight to our inbox.';
-form.onsubmit = async e => {
+const problem = () => {
+  if (!$('qdate').value) return ['qdate', 'Please choose your event date.'];
+  if ($('qdate').value < $('qdate').min) return ['qdate', 'Please choose a date that is still to come.'];
+  if (!$('qname').value.trim()) return ['qname', 'Please add your name.'];
+  if (!$('qemail').value.trim()) return ['qemail', 'Please add your email so we can reply.'];
+  if (!isEmail($('qemail').value.trim())) return ['qemail', 'Please check your email address.'];
+  if ($('qphone').value.trim() && !isPhone($('qphone').value.trim())) return ['qphone', 'Please check your phone number and include the area code, or leave it empty.'];
+};
+form.onsubmit = e => {
   e.preventDefault(); $('err').textContent = '';
-  const bad = [...form.elements].filter(i => i.willValidate && (!i.validity.valid || (i.required && !i.value.trim())));
-  if (bad.length) { bad.forEach(i => i.setAttribute('aria-invalid', 'true')); bad[0].focus(); $('err').textContent = bad[0].id === 'qdate' && bad[0].value ? 'Please choose a date that is still to come.' : 'Please add your date, name, and an email or phone number.'; return; }
-  const subject = `Quote request: ${details().Event}, ${details().Date}`;
-  if (!FORM_ENDPOINT) { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text())}`; $('how').textContent = `Email didn't open? Copy the details and send them to ${EMAIL}.`; return; }
-  try { const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ subject, ...details() }) }); if (!r.ok) throw 0; $('how').textContent = "Thanks! Your request is in. We'll be in touch soon."; form.reset(); design = ''; ticket(); }
-  catch { $('err').textContent = `That didn't send. Please email ${EMAIL}.`; }
+  form.querySelectorAll('[aria-invalid]').forEach(i => i.removeAttribute('aria-invalid'));
+  const bad = problem();
+  if (bad) { $(bad[0]).setAttribute('aria-invalid', 'true'); $(bad[0]).focus(); $('err').textContent = bad[1]; return; }
+  const d = details(), subject = `Quote request from ${d.Name}: ${d.Event}, ${d.Date}`;
+  $('how').textContent = `Your email app should now be open. Press send there to finish. If it didn't open, copy the details and email them to ${EMAIL}.`; $('how').className = 'sent';
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text().replace(/\n/g, '\r\n'))}`;
 };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(text()); $('how').textContent = `Copied. Paste it into an email to ${EMAIL} or an Instagram message.`; } catch { $('how').textContent = `Couldn't copy. Please email ${EMAIL}.`; } };
 
