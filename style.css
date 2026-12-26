@@ -70,7 +70,7 @@ input,select,textarea{width:100%;min-height:50px;border:2px solid var(--ink);bor
 .belt li{width:min(380px,80vw);background:#fff;padding:26px;display:flex;flex-direction:column;gap:14px}.belt li p{font-size:20px;line-height:1.4;font-weight:600}
 .belt footer{margin-top:auto;display:grid;font-size:15px}.belt footer strong{font-size:17px}
 .belt .topics{background:var(--red);color:#fff}.topics p{font:600 32px/1.05 var(--pix)!important}.belt .topics footer{font-size:18px}
-.belt:hover ul,.belt:focus-visible ul,.belt.still ul{animation-play-state:paused}@keyframes belt{to{transform:translateX(-100%)}}
+.belt:hover ul,.belt:focus-visible ul{animation-play-state:paused}@keyframes belt{to{transform:translateX(-100%)}}
 .reviews>.tiny{margin-top:24px}
 
 .events h2{margin-bottom:40px}
@@ -95,4 +95,4 @@ dialog{border:0;padding:16px;background:#fff;max-width:min(94vw,760px)}dialog::b
 @media(max-width:560px){header .ask{display:none}.contact{margin-left:auto}.logo img{width:142px}.stage{grid-template-columns:minmax(0,1fr)}.output{order:2;background:#e98797;margin-inline:-20px;padding:26px 20px 36px}.slot{width:230px}#strip{width:200px}
  .booth{padding:16px 18px 22px;margin-inline:7px;border-radius:36px;margin-top:8px}.hero{background:var(--rose)}
  .bento,.grid{grid-template-columns:minmax(0,1fr)}.note,.wide{grid-column:auto}.foot{grid-template-columns:minmax(0,1fr)}.ticket{transform:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.belt{overflow-x:auto}.belt ul+ul,#pause{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.belt{overflow-x:auto}.belt ul+ul{display:none}}

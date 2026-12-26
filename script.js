@@ -135,7 +135,6 @@ Promise.all([...PHOTOS.map(p => p.decode().catch(() => {})), document.fonts?.loa
 /* ---------- Reviews and contact menu ---------- */
 const belt = $('belt'), copyOf = belt.querySelector('ul').cloneNode(true); copyOf.setAttribute('aria-hidden', 'true'); belt.append(copyOf);
 if (innerWidth > 1500) { belt.append(copyOf.cloneNode(true)); }
-$('pause').onclick = () => { const on = belt.classList.toggle('still'); $('pause').textContent = on ? 'Play' : 'Pause'; $('pause').setAttribute('aria-pressed', on); };
 const menu = document.querySelector('.contact');
 document.addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('a')) menu.open = false; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
